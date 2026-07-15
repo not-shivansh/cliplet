@@ -18,6 +18,24 @@ No accounts. No signups. No installation. No tracking. Just a fast, secure, and 
 
 ---
 
+## 📸 Visual Flow & Screenshots
+
+Here is the visual flow of sending and retrieving text on Cliplet:
+
+### 1. Initial Page Layout
+A clean, premium beige-and-white theme layout:
+![Initial Page Layout](screenshots/loaded_page.png)
+
+### 2. Generating Code
+Paste your text, choose expiration parameters, and generate the unique 6-digit code:
+![Code Generated](screenshots/code_generated.png)
+
+### 3. Retrieving Stored Text
+Type the code (focus jumps automatically across inputs) and retrieve your clip instantly:
+![Retrieved Clipboard Content](screenshots/retrieved_content.png)
+
+---
+
 ## 🛠️ Tech Stack
 
 ### Backend
@@ -118,3 +136,9 @@ To launch the complete PostgreSQL database and Spring Boot application stack:
 
 ## 🤝 Contributing
 Feel free to open issues or submit pull requests for new feature proposals on [GitHub](https://github.com/not-shivansh/cliplet).
+
+---
+
+## 👤 Author
+
+* **Shivansh Thakur** — [@thakur-shivansh](https://www.linkedin.com/in/thakur-shivansh/)
