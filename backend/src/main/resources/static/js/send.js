@@ -1,6 +1,8 @@
 import { api } from './api.js';
 import { toast } from './toast.js';
 
+let countdownInterval = null;
+
 export function initSend() {
     const clipContent = document.getElementById('clipContent');
     const charCounter = document.getElementById('charCounter');
@@ -54,10 +56,38 @@ export function initSend() {
 
                 // Display generated code
                 generatedCodeText.textContent = code;
+                btnCopyCode.removeAttribute('disabled');
+
+                // Start live countdown timer
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                }
+
+                const expiryDate = new Date(expiresAt);
                 
-                // Parse expiration display format
-                const formattedTime = getExpirationTimeText(expiration);
-                codeExpiryText.textContent = `Expires in ${formattedTime}`;
+                function updateTimer() {
+                    const now = new Date();
+                    const diffMs = expiryDate - now;
+
+                    if (diffMs <= 0) {
+                        clearInterval(countdownInterval);
+                        codeExpiryText.textContent = "Expired";
+                        btnCopyCode.setAttribute('disabled', 'true');
+                        generatedCodeText.textContent = "######";
+                        toast.error('Clipboard Expired');
+                        return;
+                    }
+
+                    const totalSecs = Math.floor(diffMs / 1000);
+                    const mins = Math.floor(totalSecs / 60);
+                    const secs = totalSecs % 60;
+                    const formattedSecs = secs < 10 ? '0' + secs : secs;
+
+                    codeExpiryText.textContent = `Expires in ${mins}:${formattedSecs}`;
+                }
+
+                updateTimer();
+                countdownInterval = setInterval(updateTimer, 1000);
 
                 codeOutputContainer.classList.remove('hidden');
                 toast.success('Code Generated');

@@ -3,15 +3,14 @@ FROM maven:3.9.6-eclipse-temurin-21-alpine AS build
 WORKDIR /app
 
 # Copy pom.xml and resolve dependencies
-COPY backend/pom.xml backend/
-RUN mvn -f backend/pom.xml dependency:go-offline -B
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
 
-# Copy source code and frontend assets (copied directly to Spring's static folder for production compilation)
-COPY backend/src backend/src
-COPY frontend backend/src/main/resources/static
+# Copy source code (frontend files are already embedded in src/main/resources/static)
+COPY src src
 
 # Build production jar
-RUN mvn -f backend/pom.xml clean package -DskipTests
+RUN mvn clean package -DskipTests
 
 # Runtime Stage
 FROM eclipse-temurin:21-jre-alpine
@@ -22,7 +21,7 @@ RUN addgroup -S spring && adduser -S spring -G spring
 USER spring:spring
 
 # Copy built artifact
-COPY --from=build --chown=spring:spring /app/backend/target/*.jar app.jar
+COPY --from=build --chown=spring:spring /app/target/*.jar app.jar
 
 # Expose server port
 EXPOSE 8080

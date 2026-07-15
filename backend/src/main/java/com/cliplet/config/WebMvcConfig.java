@@ -13,16 +13,4 @@ public class WebMvcConfig implements WebMvcConfigurer {
         // Map root / to serve index.html
         registry.addViewController("/").setViewName("forward:/index.html");
     }
-
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // Serve static resources from classpath, or local folder directories for live editing during dev
-        registry.addResourceHandler("/**")
-                .addResourceLocations(
-                        "classpath:/static/",
-                        "file:../frontend/",
-                        "file:frontend/",
-                        "file:./frontend/"
-                );
-    }
 }
