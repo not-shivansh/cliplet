@@ -1,0 +1,26 @@
+# Maven / Build
+target/
+*.class
+
+# Log files
+*.log
+
+# IDEs and editors
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+
+# Dynamic configuration files
+.env
+.env.local
+.env.*.local

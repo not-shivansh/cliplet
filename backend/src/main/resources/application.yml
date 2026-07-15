@@ -1,0 +1,75 @@
+spring:
+  profiles:
+    active: dev # default to dev profile
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:clipletdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  expiration:
+    default: 10m
+  rate-limit:
+    enabled: true
+
+server:
+  port: 8085
+
+logging:
+  level:
+    root: INFO
+    com.cliplet: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cliplet}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update # In actual production, this would typically be validate/none (managed by Flyway/Liquibase), but updating per requirements
+    show-sql: false
+
+app:
+  expiration:
+    default: ${APP_EXPIRATION_DEFAULT:10m}
+  rate-limit:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8085}
+
+logging:
+  level:
+    root: INFO
+    com.cliplet: INFO
+    org.springframework.web: WARN

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliplet — Move text between devices instantly</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Cliplet is a privacy-first, lightweight web clipboard that lets you share text between devices using a simple 6-digit code. No signup, no installation.">
+    <meta name="theme-color" content="#F8F6F1">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+    <main class="app-container">
+        <!-- Header / Hero Section -->
+        <header class="hero-section">
+            <div class="logo-wrapper">
+                <img src="assets/logo.svg" alt="Cliplet Logo" class="app-logo" id="appLogo">
+            </div>
+            <h1 class="hero-title">Cliplet</h1>
+            <p class="hero-subtitle">Move text between devices instantly using a 6-digit code</p>
+        </header>
+
+        <!-- Panels Container -->
+        <div class="panels-container">
+            <!-- Send Panel -->
+            <section class="panel-card" id="sendPanel" aria-labelledby="sendHeader">
+                <h2 class="panel-header" id="sendHeader">
+                    <span class="icon">↗</span> Send Text
+                </h2>
+                
+                <div class="form-group">
+                    <label for="clipContent" class="sr-only">Paste your text content here</label>
+                    <textarea 
+                        id="clipContent" 
+                        placeholder="Paste or type your text here..." 
+                        maxlength="100000"
+                        aria-describedby="charCounter"
+                    ></textarea>
+                    
+                    <div class="textarea-footer">
+                        <span class="helper-text">Min 1, Max 100,000 chars</span>
+                        <span id="charCounter" class="char-counter" aria-live="polite">0 / 100,000</span>
+                    </div>
+                </div>
+
+                <div class="panel-options">
+                    <div class="option-row">
+                        <label for="expirationSelect" class="option-label">Expiration</label>
+                        <div class="custom-select-wrapper">
+                            <select id="expirationSelect" aria-label="Select Expiration Duration">
+                                <option value="10m" selected>10 Minutes</option>
+                                <option value="30m">30 Minutes</option>
+                                <option value="1h">1 Hour</option>
+                                <option value="6h">6 Hours</option>
+                                <option value="24h">24 Hours</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="option-row">
+                        <span class="option-label">Burn After Read</span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="burnSwitch" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-large" id="btnGenerate">
+                    Generate 6-Digit Code
+                </button>
+
+                <!-- Generated Code Output Area (Hidden by default) -->
+                <div class="code-output-container hidden" id="codeOutputContainer" aria-live="polite">
+                    <div class="code-box-header">
+                        <span>Your Retrieval Code</span>
+                        <span class="expiry-time" id="codeExpiryText">Expires in 10 mins</span>
+                    </div>
+                    <div class="code-box-body">
+                        <div class="generated-code" id="generatedCodeText">######</div>
+                        <button type="button" class="btn btn-secondary btn-icon" id="btnCopyCode" aria-label="Copy code">
+                            <span class="btn-icon-text">Copy Code</span>
+                            <span class="icon-copied hidden">✓</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Retrieve Panel -->
+            <section class="panel-card" id="retrievePanel" aria-labelledby="retrieveHeader">
+                <h2 class="panel-header" id="retrieveHeader">
+                    <span class="icon">↙</span> Retrieve Text
+                </h2>
+
+                <div class="form-group">
+                    <label class="field-label">Enter 6-Digit Code</label>
+                    <!-- Beautiful 6-digit grid layout for entering the code -->
+                    <div class="digit-input-container" id="digitInputContainer">
+                        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 1" class="digit-input">
+                        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 2" class="digit-input">
+                        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 3" class="digit-input">
+                        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 4" class="digit-input">
+                        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 5" class="digit-input">
+                        <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" aria-label="Digit 6" class="digit-input">
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-large" id="btnRetrieve" disabled>
+                    Retrieve Clipboard Content
+                </button>
+
+                <!-- Retrieved Content Output Area (Hidden by default) -->
+                <div class="retrieved-content-container hidden" id="retrievedContentContainer" aria-live="polite">
+                    <div class="retrieved-header">
+                        <span>Retrieved Clipboard</span>
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-secondary btn-small" id="btnCopyContent">Copy</button>
+                            <button type="button" class="btn btn-danger btn-small" id="btnClearContent">Clear</button>
+                        </div>
+                    </div>
+                    <textarea id="retrievedTextArea" readonly placeholder="Content will appear here..."></textarea>
+                    <div class="retrieved-footer">
+                        <span id="burnWarningText" class="burn-warning hidden">⚠️ This content has been burned (deleted) and cannot be retrieved again.</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Cliplet &copy; 2026. Privacy-first, zero-retention clipboard storage.</p>
+        </footer>
+
+        <!-- Toast Notifications Container -->
+        <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+    </main>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
